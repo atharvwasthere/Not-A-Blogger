@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { MainLayout } from '@/shared/layout/MainLayout'
-import { canonical } from '@/lib/site'
+import { PORTFOLIO_URL, canonical } from '@/lib/site'
 
 export const Route = createFileRoute('/about/')({
     head: () => ({ links: [canonical('/about')] }),
@@ -18,7 +18,7 @@ function AboutPage() {
                     <section className="animate-intro-frame" style={{ animationDelay: '50ms', animationFillMode: 'both' }}>
                         <h2>Why this exists</h2>
                         <p>
-                            My portfolio and this blog serve different purposes.
+                            <a href={PORTFOLIO_URL}>My portfolio</a> and this blog serve different purposes.
                         </p>
                         <p>
                             A portfolio should be clean show projects, highlight work, explain outcomes. If I start dumping long posts about debugging or system design there, it becomes messy. Nobody wants to scroll through five engineering deep-dives to find a project demo.

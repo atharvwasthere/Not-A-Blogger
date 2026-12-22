@@ -9,6 +9,7 @@ import { useReferences } from '@/features/blog/hooks/useReferences'
 import { ArticleHeader } from '@/features/blog/components/ArticleHeader'
 import { AUTHOR, PORTFOLIO_URL, SITE_URL, postUrl } from '@/lib/site'
 import { postDate } from '@/features/blog/formatDate'
+import { AuthorLink } from '@/shared/layout/AuthorLink'
 import { SubscribeForm } from '@/shared/layout/SubscribeForm'
 
 export const Route = createFileRoute('/blog/$slug')({
@@ -112,9 +113,10 @@ function BlogPost() {
                     <div dangerouslySetInnerHTML={contentHtml} />
                 </article>
 
-                <div className="mt-14">
-                    <SubscribeForm variant="article" />
-                </div>
+                <p className="mb-5 mt-14 font-sans text-sm leading-[1.6] text-soft">
+                    Written by <AuthorLink /> (not a blogger).
+                </p>
+                <SubscribeForm variant="article" />
             </div>
         </MainLayout>
     )

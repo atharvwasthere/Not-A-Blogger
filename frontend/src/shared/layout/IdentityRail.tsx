@@ -1,5 +1,6 @@
 import { Link } from '@tanstack/react-router'
 import { AboutLink } from './AboutLink'
+import { AuthorLink } from './AuthorLink'
 import { SubscribeForm } from './SubscribeForm'
 import { SocialLinks } from './SocialLinks'
 import { SiteCredit } from './SiteCredit'
@@ -22,15 +23,7 @@ export function IdentityRail() {
                 <p className="font-sans text-sm leading-[1.6] text-soft">
                     Written by
                     <br />
-                    <a
-                        href="https://atharvsingh.me/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        itemProp="author"
-                        className="font-medium text-ink underline decoration-rule underline-offset-4 hover:decoration-ink"
-                    >
-                        Atharv Singh
-                    </a>{' '}
+                    <AuthorLink />{' '}
                     (not a blogger).
                 </p>
                 <AboutLink />
