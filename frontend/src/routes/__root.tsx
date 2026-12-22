@@ -29,7 +29,7 @@ export const Route = createRootRouteWithContext<RouterContext>()({
       { name: 'viewport', content: 'width=device-width, initial-scale=1.0' },
       // Primary SEO
       { title: 'Not a Blogger | Atharv Singh — Backend Systems & Engineering Notes' },
-      { name: 'description', content: 'Atharv Singh writes about backend systems, debugging, architecture, and deliberate engineering. Not a Blogger is a technical blog focused on real-world software, system design, and building reliable backend systems.' },
+      { name: 'description', content: 'Atharv Singh writes about backend systems, debugging, architecture, and deliberate engineering: real-world software, system design, and reliable systems.' },
       { name: 'author', content: 'Atharv Singh' },
       // Open Graph
       { property: 'og:title', content: 'Not a Blogger | Atharv Singh — Backend Systems & Engineering Notes' },
