@@ -11,7 +11,7 @@ import { siteSettingsQueryOptions } from '../features/settings/useSiteSettings'
 import type { SiteSettings } from '../lib/types'
 
 import appCss from '../styles.css?url'
-import { SITE_URL } from '@/lib/site'
+import { AUTHOR, SITE_URL } from '@/lib/site'
 
 // Lazy-load — keeps cmdk out of the initial bundle (consistent with PostEditor/GlitchOverlay).
 const CommandPalette = lazy(() =>
@@ -67,19 +67,7 @@ export const Route = createRootRouteWithContext<RouterContext>()({
           name: 'Not a Blogger',
           url: SITE_URL,
           description: 'Backend systems and deliberate engineering notes by Atharv Singh.',
-          author: {
-            '@type': 'Person',
-            name: 'Atharv Singh',
-            url: SITE_URL,
-            jobTitle: 'Backend Engineer',
-            // Ties the author to their other profiles, so engines know who wrote the notes.
-            sameAs: [
-              'https://atharvsingh.me',
-              'https://github.com/atharvwasthere',
-              'https://linkedin.com/in/atharvwasthere',
-              'https://twitter.com/atharvwasthere',
-            ],
-          },
+          author: AUTHOR,
         }),
       },
     ],

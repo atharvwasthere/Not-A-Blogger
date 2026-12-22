@@ -7,7 +7,7 @@ import { useCodeHighlighting } from '@/features/blog/hooks/useCodeHighlighting'
 import { useEmbedFrames } from '@/features/blog/hooks/useEmbedFrames'
 import { useReferences } from '@/features/blog/hooks/useReferences'
 import { ArticleHeader } from '@/features/blog/components/ArticleHeader'
-import { SITE_URL, postUrl } from '@/lib/site'
+import { AUTHOR, PORTFOLIO_URL, SITE_URL, postUrl } from '@/lib/site'
 import { postDate } from '@/features/blog/formatDate'
 import { SubscribeForm } from '@/shared/layout/SubscribeForm'
 
@@ -44,7 +44,7 @@ export const Route = createFileRoute('/blog/$slug')({
                 ] : []),
                 { property: 'article:published_time', content: new Date(postDate(post)).toISOString() },
                 { property: 'article:modified_time', content: new Date(post.updated_at).toISOString() },
-                { property: 'article:author', content: SITE_URL },
+                { property: 'article:author', content: PORTFOLIO_URL },
                 // Twitter Cards
                 { name: 'twitter:card', content: 'summary_large_image' },
                 { name: 'twitter:title', content: metaTitle },
@@ -68,16 +68,9 @@ export const Route = createFileRoute('/blog/$slug')({
                         dateModified: new Date(post.updated_at).toISOString().split('T')[0],
                         description: metaDesc,
                         ...(post.cover_image ? { image: post.cover_image } : {}),
-                        author: {
-                            '@type': 'Person',
-                            name: 'Atharv Singh',
-                            url: SITE_URL,
-                        },
-                        publisher: {
-                            '@type': 'Blog',
-                            name: 'Not a Blogger',
-                            url: SITE_URL,
-                        },
+                        author: AUTHOR,
+                        publisher: { '@id': AUTHOR['@id'] },
+                        isPartOf: { '@type': 'Blog', name: 'Not a Blogger', url: SITE_URL },
                     }),
                 },
             ],
