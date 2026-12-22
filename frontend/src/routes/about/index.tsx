@@ -3,7 +3,13 @@ import { MainLayout } from '@/shared/layout/MainLayout'
 import { PORTFOLIO_URL, canonical } from '@/lib/site'
 
 export const Route = createFileRoute('/about/')({
-    head: () => ({ links: [canonical('/about')] }),
+    head: () => ({
+        meta: [
+            { title: 'About — Not a Blogger' },
+            { name: 'description', content: 'Why Atharv Singh writes on a site he built himself, not on Hashnode or Medium, and how he approaches the problems he writes about.' },
+        ],
+        links: [canonical('/about')],
+    }),
     component: AboutPage,
 })
 

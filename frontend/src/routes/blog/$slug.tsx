@@ -26,7 +26,7 @@ export const Route = createFileRoute('/blog/$slug')({
     head: ({ loaderData: post }) => {
         if (!post) return {}
         const url = postUrl(post.slug)
-        const metaTitle = post.seo_title || `${post.title} | Atharv Singh — Not a Blogger`
+        const metaTitle = post.seo_title || `${post.title} | Atharv Singh`
         const metaDesc = post.seo_description || post.excerpt || `${post.title}. By Atharv Singh on Not a Blogger.`
         return {
             meta: [
