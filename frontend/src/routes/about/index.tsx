@@ -1,11 +1,11 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { MainLayout } from '@/shared/layout/MainLayout'
-import { PORTFOLIO_URL, canonical } from '@/lib/site'
+import { AUTHOR, PORTFOLIO_URL, canonical } from '@/lib/site'
 
 export const Route = createFileRoute('/about/')({
     head: () => ({
         meta: [
-            { title: 'About — Not a Blogger' },
+            { title: 'About Atharv Singh — Not a Blogger' },
             { name: 'description', content: 'Why Atharv Singh writes on a site he built himself, not on Hashnode or Medium, and how he approaches the problems he writes about.' },
         ],
         links: [canonical('/about')],
@@ -20,6 +20,13 @@ function AboutPage() {
                 <div className="prose prose-headings:font-serif prose-h1:text-4xl prose-h1:font-normal prose-h2:text-2xl prose-h2:font-normal prose-h2:mt-12 max-w-none">
 
                     <h1 className="mb-12">About this site</h1>
+
+                    <p>
+                        I'm {AUTHOR.name}, a {AUTHOR.jobTitle} at Powerplay in Bangalore. I built this blog myself.
+                    </p>
+                    <p>
+                        The rest of my work is on <a href={PORTFOLIO_URL}>my portfolio</a>, <a href="https://github.com/atharvwasthere">GitHub</a> and <a href="https://linkedin.com/in/atharvwasthere">LinkedIn</a>.
+                    </p>
 
                     <section className="animate-intro-frame" style={{ animationDelay: '50ms', animationFillMode: 'both' }}>
                         <h2>Why this exists</h2>
@@ -60,7 +67,7 @@ function AboutPage() {
                             The other reason was technical.
                         </p>
                         <p>
-                            My portfolio is a React SPA. Works fine for UI stuff, but I wasn't happy with how it handled content SEO felt off, server rendering was non-existent, and metadata control was annoying.
+                            My portfolio was a React SPA back then. It worked fine for UI stuff, but I wasn't happy with how it handled content: SEO felt off, server rendering was non-existent, and metadata control was annoying.
                         </p>
                         <p>
                             This site gave me a chance to try{' '}
